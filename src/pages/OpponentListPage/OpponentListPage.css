@@ -1,0 +1,378 @@
+/* ============================================
+   OPPONENT LIST PAGE
+   ============================================ */
+
+.ol-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Para esta página usamos o background antigo (sem textura) */
+  background: linear-gradient(135deg, #0a0e14 0%, #1a1f28 100%);
+  font-family: var(--font-body, 'Spectral', serif);
+  color: var(--color-text-primary, #e8eaed);
+  position: relative;
+  z-index: 1;
+}
+
+.ol-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 2.5rem;
+  background: linear-gradient(180deg, rgba(26,31,40,0.98) 0%, rgba(16,20,25,0.92) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ol-header-title {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.ol-header-title h1 {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-gold, #d4af37);
+  text-shadow: 0 0 24px rgba(212,175,55,0.4);
+}
+
+.ol-header-count {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary, #9ca3af);
+}
+
+.ol-new-btn {
+  padding: 0.7rem 1.6rem;
+  background: linear-gradient(135deg, #b8941f 0%, #d4af37 100%);
+  border: none;
+  border-radius: 10px;
+  color: #0a0e14;
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ol-new-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212,175,55,0.5);
+}
+
+.ol-body {
+  flex: 1;
+  padding: 3rem 2.5rem;
+  max-width: 1600px;
+  margin: 0;
+  margin-right: auto;
+  width: 100%;
+}
+
+.ol-error-msg {
+  text-align: center;
+  padding: 0.6rem 2rem;
+  background: rgba(212,175,55,0.08);
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+  font-size: 0.85rem;
+  color: rgba(212,175,55,0.7);
+  font-style: italic;
+}
+
+.ol-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 6rem 0;
+  color: var(--color-text-secondary, #9ca3af);
+}
+
+.ol-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(212,175,55,0.15);
+  border-top-color: var(--color-gold, #d4af37);
+  border-radius: 50%;
+  animation: ol-spin 0.8s linear infinite;
+}
+
+@keyframes ol-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ol-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.ol-opponent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.75rem;
+  animation: ol-fadeIn 0.5s ease-out;
+  justify-items: start;
+}
+
+@keyframes ol-fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ol-opponent-card-wrap {
+  position: relative;
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  animation: ol-cardIn 0.45s ease-out backwards;
+  transition: transform 0.25s ease;
+}
+
+.ol-opponent-card-wrap:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.ol-opponent-card-wrap:hover .ol-opponent-card-delete {
+  opacity: 1;
+}
+
+.ol-opponent-card-wrap:hover .ol-opponent-card {
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 0 30px rgba(212,175,55,0.2);
+}
+
+.ol-opponent-card {
+  width: 100%;
+  min-width: 220px;
+  max-width: 220px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.ol-opponent-card-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.ol-opponent-card-delete:hover {
+  background: rgba(239, 68, 68, 1);
+  transform: scale(1.08);
+}
+
+.ol-opponent-card-delete:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+}
+
+.ol-opponent-card-wrap:nth-child(2) { animation-delay: 0.05s; }
+.ol-opponent-card-wrap:nth-child(3) { animation-delay: 0.1s; }
+.ol-opponent-card-wrap:nth-child(4) { animation-delay: 0.15s; }
+.ol-opponent-card-wrap:nth-child(5) { animation-delay: 0.2s; }
+.ol-opponent-card-wrap:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes ol-cardIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ol-opponent-card-visual {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1a0533 0%, #4a1080 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ol-opponent-card-visual::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 0;
+  border: 1px solid rgba(212,175,55,0.15);
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+
+.ol-opponent-card:hover .ol-opponent-card-visual::after {
+  border-color: rgba(212,175,55,0.4);
+}
+
+.ol-opponent-card-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ol-opponent-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(212,175,55,0.15) 0%, transparent 70%);
+}
+
+.ol-opponent-card-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  background: rgba(10,14,20,0.9);
+  border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 10px;
+  z-index: 2;
+}
+
+.ol-opponent-card-health {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-gold-light, #f4d03f);
+  line-height: 1;
+}
+
+.ol-opponent-card-health-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(212,175,55,0.7);
+}
+
+.ol-opponent-card-info {
+  width: 100%;
+  min-height: 72px;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(180deg, rgba(16,20,25,0.9) 0%, rgba(26,31,40,0.95) 100%);
+  border-top: 1px solid rgba(212,175,55,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.ol-opponent-card-name {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #e8eaed);
+  letter-spacing: 0.5px;
+}
+
+.ol-opponent-card-id {
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #6b7280);
+  font-family: monospace;
+}
+
+/* Add card */
+.ol-opponent-card-add .ol-opponent-card-visual {
+  background: transparent;
+}
+
+.ol-add-visual {
+  border: 2px dashed rgba(212,175,55,0.25);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.ol-opponent-card-add:hover .ol-add-visual {
+  border-color: rgba(212,175,55,0.6);
+  background: rgba(212,175,55,0.04);
+}
+
+.ol-opponent-card-add .ol-opponent-card-visual::after {
+  display: none;
+}
+
+.ol-add-icon {
+  font-size: 4rem;
+  font-weight: 200;
+  color: rgba(212,175,55,0.4);
+  line-height: 1;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.ol-opponent-card-add:hover .ol-add-icon {
+  color: rgba(212,175,55,0.8);
+  transform: scale(1.1);
+}
+
+.ol-opponent-card-add .ol-opponent-card-info {
+  border-top: 2px dashed rgba(212,175,55,0.2);
+  background: rgba(10,14,20,0.8);
+}
+
+.ol-opponent-card-add:hover .ol-opponent-card-info {
+  border-top-color: rgba(212,175,55,0.4);
+}
+
+.ol-opponent-card-add .ol-opponent-card-name {
+  color: rgba(212,175,55,0.7);
+}
+
+.ol-opponent-card-add:hover .ol-opponent-card-name {
+  color: var(--color-gold-light, #f4d03f);
+}
+
+.ol-opponent-card-add .ol-opponent-card-id {
+  color: rgba(212,175,55,0.4);
+}
+
+@media (max-width: 768px) {
+  .ol-body {
+    padding: 2rem 1.25rem;
+  }
+  .ol-opponent-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.25rem;
+  }
+  .ol-opponent-card,
+  .ol-opponent-card-visual {
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
+  }
+  .ol-opponent-card-visual {
+    height: 200px;
+  }
+}

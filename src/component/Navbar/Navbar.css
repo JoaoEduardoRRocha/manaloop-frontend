@@ -1,0 +1,45 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+.navbar-spacer {
+  flex-shrink: 0;
+  display: none; /* não necessário com position: sticky */
+}
+
+.library-header {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(26, 31, 40, 0.95) 0%, rgba(16, 20, 25, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: 2rem 3rem;
+  transition: padding 0.25s ease;
+}
+
+.library-header .header-content {
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.filters-container {
+  max-height: 200px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+}
+
+.library-header.navbar-filters-hidden .filters-container {
+  max-height: 0;
+  opacity: 0;
+  margin-top: -1rem;
+}
+
+.library-header.navbar-filters-hidden {
+  padding-bottom: 1rem;
+}

@@ -1,0 +1,13 @@
+.delete-opponent-content {
+  padding: 0;
+}
+
+.delete-opponent-message {
+  color: var(--color-text-secondary, #9ca3af);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.delete-opponent-message strong {
+  color: var(--color-text-primary, #e8eaed);
+}

@@ -1,0 +1,33 @@
+.delete-card-content {
+  padding: 0;
+}
+
+.delete-card-message {
+  color: var(--color-text-secondary, #9ca3af);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.delete-card-message strong {
+  color: var(--color-text-primary, #e8eaed);
+}
+
+.delete-card-hint {
+  color: var(--color-text-muted, #6b7280);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.delete-card-hint strong {
+  color: var(--color-gold, #d4af37);
+  letter-spacing: 0.05em;
+}
+
+.delete-confirm-input {
+  text-transform: uppercase;
+}
+
+.delete-confirm-input::placeholder {
+  text-transform: none;
+  opacity: 0.6;
+}

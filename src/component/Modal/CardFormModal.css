@@ -1,0 +1,175 @@
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary, #9ca3af);
+  margin-bottom: 0.35rem;
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="url"],
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: rgba(30, 37, 49, 0.8);
+  border: 1px solid var(--color-border, rgba(255,255,255,0.1));
+  border-radius: 8px;
+  color: var(--color-text-primary, #e8eaed);
+  font-family: var(--font-body, serif);
+  font-size: 0.95rem;
+}
+
+/* Botão "Escolha a Arte" — mesmos estilos do modal */
+.form-field-file-wrap {
+  display: block;
+  width: 100%;
+}
+
+.form-field-file-input {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.form-field-file-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: rgba(30, 37, 49, 0.8);
+  border: 1px solid var(--color-border, rgba(255,255,255,0.1));
+  border-radius: 8px;
+  color: var(--color-text-primary, #e8eaed);
+  font-family: var(--font-body, serif);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-field-file-btn:hover {
+  background: rgba(40, 48, 62, 0.9);
+  border-color: var(--color-gold, #d4af37);
+}
+
+.form-field-file-input:focus + .form-field-file-btn {
+  outline: none;
+  border-color: var(--color-gold, #d4af37);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--color-gold, #d4af37);
+}
+
+.form-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-field-row .form-field {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border, rgba(255,255,255,0.1));
+}
+
+.form-actions button {
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-actions .btn-primary {
+  background: linear-gradient(135deg, var(--color-gold-dark, #b8941f) 0%, var(--color-gold, #d4af37) 100%);
+  border: none;
+  color: var(--color-bg-primary, #0a0e14);
+}
+
+.form-actions .btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.form-actions .btn-secondary {
+  background: transparent;
+  border: 1px solid var(--color-border, rgba(255,255,255,0.2));
+  color: var(--color-text-secondary, #9ca3af);
+}
+
+.form-actions .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary, #e8eaed);
+}
+
+.form-actions .btn-danger {
+  background: rgba(220, 53, 69, 0.3);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: #ff6b6b;
+}
+
+.form-actions .btn-danger:hover:not(:disabled) {
+  background: rgba(220, 53, 69, 0.5);
+}
+
+.elements-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.elements-checkboxes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: none;
+  font-weight: 400;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.elements-checkboxes input {
+  width: auto;
+}
+
+.modal-form-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.modal-form-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}

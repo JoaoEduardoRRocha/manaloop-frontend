@@ -1,0 +1,99 @@
+/* CardSlider — slider de cartas em tamanho grande */
+
+.card-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 1.5rem 0 1rem;
+  min-height: 320px;
+  position: relative;
+}
+
+.card-slider-empty {
+  flex-direction: column;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.card-slider-arrow {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(10, 14, 20, 0.9);
+  color: var(--color-gold, #d4af37);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.card-slider-arrow:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.6);
+  transform: scale(1.05);
+}
+
+.card-slider-prev {
+}
+
+.card-slider-next {
+}
+
+.card-slider-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.card-slider-card-wrap {
+  max-width: 100%;
+  max-height: min(70vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a0e14;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-slider-card-img {
+  max-width: 100%;
+  max-height: min(70vh, 520px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.card-slider-counter {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary, #9ca3af);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .card-slider {
+    flex-wrap: wrap;
+    padding-bottom: 3rem;
+  }
+
+  .card-slider-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .card-slider-card-wrap,
+  .card-slider-card-img {
+    max-height: min(60vh, 380px);
+  }
+}
